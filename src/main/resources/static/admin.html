@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Seller Admin | Maa Ke Haath Ke Laddu</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+<section class="login-box" id="login">
+  <h1>Seller Admin</h1>
+  <form id="loginForm">
+    <div class="field"><label for="pin">Admin PIN</label><input id="pin" type="password" inputmode="numeric" maxlength="8" required autocomplete="current-password"></div>
+    <p class="form-error" id="loginError" role="alert"></p>
+    <button class="btn btn-add" type="submit" style="width:100%">Log in</button>
+  </form>
+  <p><a href="/">Back to the shop</a></p>
+</section>
+
+<div id="dashboard" hidden>
+  <header class="site-header"><div class="header-row">
+    <span class="brand">Seller Admin</span>
+    <nav class="header-actions"><a class="hbtn" href="/">View shop</a><button class="hbtn" id="logout" type="button">Log out</button></nav>
+  </div></header>
+  <div class="admin-wrap">
+    <div class="stats" id="stats"></div>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" data-tab="orders" aria-selected="true">Orders</button>
+      <button class="tab" role="tab" data-tab="customers" aria-selected="false">Customers</button>
+      <button class="tab" role="tab" data-tab="products" aria-selected="false">Products</button>
+      <button class="tab" role="tab" data-tab="settings" aria-selected="false">Shop Settings</button>
+    </div>
+
+    <section class="panel" id="tab-orders">
+      <div class="panel-head"><h2>Orders</h2><span class="note">Refreshes every 15 seconds</span></div>
+      <div class="table-scroll"><table><thead><tr><th>Order</th><th>Customer</th><th>Items and note</th><th>Total</th><th>Status</th><th>Contact</th></tr></thead><tbody id="orderRows"></tbody></table></div>
+    </section>
+
+    <section class="panel" id="tab-customers" hidden>
+      <div class="panel-head"><h2>Customers</h2><button class="btn btn-add btn-sm" id="exportCsv" type="button">Export Customers CSV</button></div>
+      <div class="table-scroll"><table><thead><tr><th>Name</th><th>Phone</th><th>Address</th><th>Total orders</th><th>Total spend</th><th>Last order</th></tr></thead><tbody id="customerRows"></tbody></table></div>
+    </section>
+
+    <section class="panel" id="tab-products" hidden>
+      <div class="panel-head"><h2>Products and inventory</h2><button class="btn btn-add btn-sm" id="addProduct" type="button">Add product</button></div>
+      <div class="table-scroll"><table><thead><tr><th>Product</th><th>Category</th><th>Weights and prices</th><th>Stock</th><th>Actions</th></tr></thead><tbody id="productRows"></tbody></table></div>
+    </section>
+
+    <section class="panel" id="tab-settings" hidden>
+      <div class="panel-head"><h2>Shop settings</h2></div>
+      <form id="settingsForm" style="max-width:420px">
+        <div class="field"><label for="sWa">Shop WhatsApp number (with country code)</label><input id="sWa" name="whatsappNumber" inputmode="numeric" required></div>
+        <div class="field"><label for="sUpi">UPI ID</label><input id="sUpi" name="upiId" required></div>
+        <div class="field"><label for="sTh">Free delivery threshold (₹)</label><input id="sTh" name="freeDeliveryThreshold" type="number" min="0" required></div>
+        <div class="field"><label for="sFee">Delivery fee below threshold (₹)</label><input id="sFee" name="deliveryFee" type="number" min="0" required></div>
+        <div class="field"><label for="sPin">New admin PIN (leave empty to keep)</label><input id="sPin" name="newPin" type="password" inputmode="numeric" pattern="[0-9]{4,8}" autocomplete="new-password"></div>
+        <button class="btn btn-add" type="submit">Save settings</button>
+      </form>
+    </section>
+  </div>
+</div>
+
+<dialog id="productDlg">
+  <div class="dlg">
+    <div class="dlg-head"><h2 id="productTitle">Add product</h2><button class="x" type="button" data-close aria-label="Close">×</button></div>
+    <form id="productForm">
+      <div class="field"><label for="pName">Name</label><input id="pName" name="name" required maxlength="120"></div>
+      <div class="field"><label for="pCat">Category</label><select id="pCat" name="category"></select></div>
+      <div class="field"><label for="pDesc">Description</label><textarea id="pDesc" name="description" maxlength="1000"></textarea></div>
+      <div class="field"><label for="pIng">Ingredients</label><textarea id="pIng" name="ingredients" maxlength="1000"></textarea></div>
+      <div class="field"><label for="pBen">Health benefits</label><textarea id="pBen" name="benefits" maxlength="1000"></textarea></div>
+      <div class="field"><label for="pShelf">Shelf life</label><input id="pShelf" name="shelfLife" maxlength="200"></div>
+      <div class="two">
+        <div class="field"><label for="pColor">Laddu colour</label><input id="pColor" name="colorHex" type="color" value="#e0a030"></div>
+        <div class="field"><label for="pImg">Photo URL (optional)</label><input id="pImg" name="imageUrl" type="url"></div>
+      </div>
+      <fieldset><legend>Weight options (label, grams, price ₹)</legend><div id="variantRows"></div><button type="button" class="btn btn-ghost btn-sm" id="addVariant">Add weight option</button></fieldset>
+      <label><input type="checkbox" name="inStock" checked> In stock</label>
+      <p class="form-error" id="productError" role="alert"></p>
+      <button class="btn btn-add" type="submit">Save product</button>
+    </form>
+  </div>
+</dialog>
+
+<script src="/js/common.js"></script>
+<script src="/js/admin.js"></script>
+</body>
+</html>

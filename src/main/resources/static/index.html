@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Maa Ke Haath Ke Laddu | Homemade laddus, delivered</title>
+  <meta name="description" content="Order homemade Desi Ghee, Gond and Methi laddus. UPI or Cash on Delivery.">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-row">
+    <a class="brand" href="/">
+      <span class="laddu" aria-hidden="true"></span>
+      <span>Maa Ke Haath Ke Laddu<small>Homemade in small batches</small></span>
+    </a>
+    <form class="search" role="search" onsubmit="return false">
+      <label class="sr-only" for="search">Search laddus</label>
+      <input id="search" type="search" placeholder="Search laddus or ingredients" autocomplete="off">
+      <span aria-hidden="true">⌕</span>
+    </form>
+    <nav class="header-actions">
+      <button class="hbtn" id="trackBtn" type="button">Track Order</button>
+      <a class="hbtn" href="/admin.html">Seller Admin</a>
+      <button class="hbtn cart-btn" id="cartBtn" type="button" aria-label="Open cart">Cart <span class="cart-count" id="cartCount">0</span></button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="strip" id="strip">Loading offers…</div>
+  <div class="toolbar">
+    <div class="pills" id="pills" role="group" aria-label="Category"></div>
+    <label class="sort">Sort:
+      <select id="sort">
+        <option value="">Featured</option>
+        <option value="price_asc">Price: Low to High</option>
+        <option value="price_desc">Price: High to Low</option>
+      </select>
+    </label>
+  </div>
+  <section class="grid" id="grid" aria-live="polite"></section>
+</main>
+
+<footer class="site">
+  <p>Made at home. Laddus contain ghee, nuts and wheat (gluten) in some varieties, so please check ingredients for allergies.
+  Descriptions of traditional benefits are not medical advice.</p>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Shopping cart">
+  <header><h2>Your cart</h2><button class="x" id="closeCart" type="button" aria-label="Close cart">×</button></header>
+  <div class="drawer-body" id="cartBody"></div>
+  <footer id="cartFoot"></footer>
+</aside>
+
+<dialog id="detailDlg"><div class="dlg" id="detailBody"></div></dialog>
+
+<dialog id="checkoutDlg">
+  <div class="dlg">
+    <div class="dlg-head"><h2>Checkout</h2><button class="x" type="button" data-close aria-label="Close">×</button></div>
+    <div class="sum" id="checkoutSum"></div>
+    <form id="checkoutForm">
+      <div class="field"><label for="name">Customer name</label><input id="name" name="name" required maxlength="80" autocomplete="name"></div>
+      <div class="field"><label for="phone">Mobile number (10 digits)</label><input id="phone" name="phone" type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" required autocomplete="tel-national"></div>
+      <div class="field"><label for="address">Delivery address with PIN code</label><textarea id="address" name="address" required maxlength="500" autocomplete="street-address"></textarea></div>
+      <fieldset>
+        <legend>Payment mode</legend>
+        <div class="radio-row">
+          <label><input type="radio" name="paymentMode" value="UPI" checked> UPI</label>
+          <label><input type="radio" name="paymentMode" value="COD"> Cash on Delivery</label>
+        </div>
+      </fieldset>
+      <div class="upi-box" id="upiBox">UPI ID: <code id="upiId"></code><button class="btn btn-ghost btn-sm" type="button" id="copyUpi">Copy UPI ID</button></div>
+      <div class="field"><label for="note">Special note (optional)</label><textarea id="note" name="note" maxlength="500" placeholder="Less sweet, gift wrap, delivery time…"></textarea></div>
+      <p class="form-error" id="checkoutError" role="alert"></p>
+      <button class="btn btn-buy" type="submit" id="placeBtn" style="width:100%">Place order</button>
+    </form>
+  </div>
+</dialog>
+
+<dialog id="successDlg"><div class="dlg" id="successBody"></div></dialog>
+
+<dialog id="trackDlg">
+  <div class="dlg">
+    <div class="dlg-head"><h2>Track your order</h2><button class="x" type="button" data-close aria-label="Close">×</button></div>
+    <form class="track-form" id="trackForm">
+      <label class="sr-only" for="trackInput">Order ID or mobile number</label>
+      <input id="trackInput" placeholder="Order ID (LAD-1001) or 10-digit mobile" required>
+      <button class="btn btn-add" type="submit">Search</button>
+    </form>
+    <div id="trackResults" aria-live="polite"></div>
+  </div>
+</dialog>
+
+<script src="/js/common.js"></script>
+<script src="/js/app.js"></script>
+</body>
+</html>
