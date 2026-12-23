@@ -1,0 +1,8 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+# This is a Java 17 / Spring Boot app (Maven). Netlify can't run its server, so
+# only the static storefront is deployed. It is plain HTML/CSS/JS that needs no
+# compiling, so there is no build command. The pages call /api/*, which needs the
+# Spring Boot backend hosted elsewhere.
+[build]
+  publish = "src/main/resources/static"
