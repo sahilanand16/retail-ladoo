@@ -5,16 +5,16 @@ Java 17, Spring Boot 3, Spring Data JPA, H2, and plain HTML/CSS/JS.
 
 ## Run locally
 
-Requires JDK 17+ and Maven 3.6.3+.
+Requires JDK 17+. Maven Wrapper downloads Maven automatically.
 
 ```bash
-mvn spring-boot:run
+./mvnw.cmd spring-boot:run
 ```
 
 - Shop: http://localhost:8080
 - Seller admin: http://localhost:8080/admin.html (default PIN `1234`)
 
-Run the tests with `mvn test`. Your IDE needs the Lombok plugin.
+Run the tests with `./mvnw.cmd test`. Your IDE needs the Lombok plugin.
 
 ## Before taking real orders
 
